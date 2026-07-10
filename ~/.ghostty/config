@@ -1,0 +1,64 @@
+# --- Theme & Colors: "Neon Grid" dark cyberpunk ---
+# Deep midnight blue-black night-city base with a soft cool-white text
+background = #0a0b14
+foreground = #cdd3e6
+
+# Selection: muted neon-violet block with bright text
+selection-background = #26244d
+selection-foreground = #f0f4ff
+
+# Cursor customization (Neon cyan block — glows against the dark)
+cursor-color = #05d9e8
+cursor-style = block
+cursor-style-blink = true
+
+# --- Window Styling ---
+# Restores the window title bar and borders so you can easily drag it around
+window-decoration = true
+
+# Adds a subtle padding so your text isn't mashed against the screen edge
+window-padding-x = 12
+window-padding-y = 12
+
+# Translucent glass with heavy blur for a neon-lit glow
+background-opacity = 0.80
+background-blur = 40
+
+# Neon bloom shader — soft glowing halo around bright text
+custom-shader = shaders/bloom.glsl
+custom-shader-animation = true
+
+# --- Typography ---
+# A clean, modern monospaced font
+font-family = "JetBrains Mono"
+font-size = 13.5
+adjust-cell-height = 20%
+
+# --- Terminal Bell (Keeps it quiet) ---
+bell-features = false
+
+# --- Custom ANSI Palette (Deep blue-black + neon accents) ---
+# Black
+palette = 0=#15161f
+palette = 8=#3d4361
+# Red (neon crimson / hot pink)
+palette = 1=#ff2a6d
+palette = 9=#ff5c8a
+# Green (neon mint)
+palette = 2=#0aff9d
+palette = 10=#5affc9
+# Yellow (electric cyber-yellow)
+palette = 3=#fcee0c
+palette = 11=#fff566
+# Blue (electric blue)
+palette = 4=#00b0ff
+palette = 12=#5ac8ff
+# Magenta (neon pink-violet)
+palette = 5=#f92aad
+palette = 13=#ff71ce
+# Cyan (neon cyan)
+palette = 6=#05d9e8
+palette = 14=#6bf7ff
+# White
+palette = 7=#b8c0d8
+palette = 15=#f0f4ff

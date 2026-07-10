@@ -1,7 +1,8 @@
 # --- Theme & Colors: "Neon Grid" dark cyberpunk ---
 # Deep midnight blue-black night-city base with a soft cool-white text
+# Apple vibrancy (§12): higher-contrast text stays legible over the translucent glass
 background = #0a0b14
-foreground = #cdd3e6
+foreground = #d8deef
 
 # Selection: muted neon-violet block with bright text
 selection-background = #26244d
@@ -16,12 +17,23 @@ cursor-style-blink = true
 # Restores the window title bar and borders so you can easily drag it around
 window-decoration = true
 
-# Adds a subtle padding so your text isn't mashed against the screen edge
-window-padding-x = 12
-window-padding-y = 12
+# Apple material chrome (§12): titlebar melts into the translucent glass so the
+# window reads as one continuous floating material instead of a stacked bar
+macos-titlebar-style = transparent
 
-# Translucent glass with heavy blur for a neon-lit glow
-background-opacity = 0.80
+# Apple craft (§16.7): deliberate, balanced padding — even breathing room on all
+# sides, with the background material extended cleanly into the padding
+window-padding-x = 14
+window-padding-y = 14
+window-padding-balance = true
+window-padding-color = extend
+
+# Apple craft detail: remove the pointer while typing so it never distracts
+mouse-hide-while-typing = true
+
+# Translucent glass with heavy blur (Apple "material", §12).
+# Nudged slightly more opaque (0.80 -> 0.85) so text legibility wins over max glass
+background-opacity = 0.85
 background-blur = 40
 
 # Neon bloom shader — soft glowing halo around bright text
@@ -32,33 +44,46 @@ custom-shader-animation = true
 # A clean, modern monospaced font
 font-family = "JetBrains Mono"
 font-size = 13.5
-adjust-cell-height = 20%
+
+# Apple typography (§15): dense, information-heavy UI wants *tighter* leading.
+# 20% extra cell height read as loose/airy for a terminal; 10% keeps it crisp
+adjust-cell-height = 10%
+
+# Apple vibrancy (§12/§16.7): a touch heavier stroke keeps glyphs legible on macOS
+# over the translucent, blurred background
+font-thicken = true
 
 # --- Terminal Bell (Keeps it quiet) ---
 bell-features = false
 
 # --- Custom ANSI Palette (Deep blue-black + neon accents) ---
+# Apple craft/hierarchy (§16.6 Simplicity / §16.7 Craft): the six neons were tuned
+# in OKLCH to read as one deliberate family instead of six equal-volume screams.
+# Lightness spread across the base six was compressed 0.28 -> 0.18 and chroma
+# evened out: the acid yellow/green were pulled down toward the pack, red/magenta
+# kept their punch, and the signature cyan left essentially untouched. Hues (and
+# thus ANSI meaning: red=error, green=success, yellow=warning) are unchanged.
 # Black
-palette = 0=#15161f
-palette = 8=#3d4361
+palette = 0=#14151e
+palette = 8=#505672
 # Red (neon crimson / hot pink)
-palette = 1=#ff2a6d
-palette = 9=#ff5c8a
+palette = 1=#fb4876
+palette = 9=#ff7f9d
 # Green (neon mint)
-palette = 2=#0aff9d
-palette = 10=#5affc9
+palette = 2=#39de8e
+palette = 10=#54f8c3
 # Yellow (electric cyber-yellow)
-palette = 3=#fcee0c
-palette = 11=#fff566
+palette = 3=#ded32d
+palette = 11=#f6ed6c
 # Blue (electric blue)
-palette = 4=#00b0ff
-palette = 12=#5ac8ff
+palette = 4=#32b3fb
+palette = 12=#6ecdff
 # Magenta (neon pink-violet)
-palette = 5=#f92aad
-palette = 13=#ff71ce
+palette = 5=#f554b1
+palette = 13=#ff81d2
 # Cyan (neon cyan)
-palette = 6=#05d9e8
-palette = 14=#6bf7ff
+palette = 6=#00d7e5
+palette = 14=#5ff0f8
 # White
-palette = 7=#b8c0d8
-palette = 15=#f0f4ff
+palette = 7=#bdc4d8
+palette = 15=#f1f5ff

@@ -1,0 +1,63 @@
+[user]
+	name = your_username
+	email = some@email.com
+[core]
+	pager = delta
+
+#	move around diff with n/N
+	autocrlf = input
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections
+    dark = true      # or light = true, or omit for auto-detection
+    side-by-side = true
+    hyperlinks = true
+    hyperlinks-file-link-format = "goland://open?file={path}&line={line}"
+
+[merge]
+    conflictStyle = zdiff3
+
+[color "diff"]
+      meta = "yellow bold"
+      commit = "green bold"
+      frag = "magenta bold"
+      old = "red bold"
+      new = "green bold"
+      whitespace = "red reverse"
+[color "diff-highlight"]
+      oldNormal = "red bold"
+      oldHighlight = "red bold 52"
+      newNormal = "green bold"
+      newHighlight = "green bold 22"
+
+[url "https://github.com/"]
+	insteadOf = git://github.com/
+[url "ssh://git@github.com/"]
+	insteadOf = git://github.com/
+[alias]
+    # show line stats e.g. git linez origin/main
+    linez = diff --shortstat
+    current = rev-parse --abbrev-ref HEAD
+    todo =  !CURRENT=$(git current) && git diff main..batch-payouts-mock -U | grep -h "^+.*TODO"
+    remote-diff = !CURRENT=$(git current) && git diff $CURRENT..$1/$CURRENT
+	lol = log --graph --decorate --pretty=oneline --abbrev-commit --all
+	l = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    lr = log --raw
+	s = status
+	sw = switch -
+	br = for-each-ref --sort=committerdate refs/heads/ --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(color:red)%(objectname:short)%(color:reset) - %(contents:subject) - %(authorname) (%(color:green)%(committerdate:relative)%(color:reset))'
+	f = fetch --all --prune
+	alias = config --get-regexp ^alias\\.
+	sl = shortlog -ns
+	se = !git rev-list --all | xargs git grep -F
+	next = "!git checkout $(git rev-list --topo-order HEAD..main | tail -1) && echo \"\\033[1;33m$(git log -1 --pretty=%B)\\033[0m\""
+	first = "!git rev-list --max-parents=0 HEAD | xargs git checkout && echo \"\\033[1;33m$(git log -1 --pretty=%B)\\033[0m\""
+	prev = "!git checkout HEAD^ && echo \"\\033[1;33m$(git log -1 --pretty=%B)\\033[0m\""
+    omain = "!git fetch --all --prune && git diff origin/main"
+    main = "!git fetch --all --prune && git branch --contains origin/main"
+    prpatch = "!git fetch && git diff origin/main...HEAD --stat && git diff origin/main...HEAD -U20 > \"pr.$(git rev-parse --abbrev-ref HEAD | sed 's#/#-#g').patch\""
+[init]
+	defaultBranch = main
